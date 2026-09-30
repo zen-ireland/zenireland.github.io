@@ -10,3 +10,6 @@ _site
 admin
 etc
 node_modules
+logs
+.jekyll-metadata
+tina_admin

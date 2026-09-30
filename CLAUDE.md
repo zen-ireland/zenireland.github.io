@@ -100,17 +100,16 @@ The repository maintains two distinct site implementations:
 
 ### Multi-Stage Docker Build
 
-The Dockerfile uses a multi-stage build process:
+Deployment uses a prebuilt builder image (`ghcr.io/zen-ireland/zen-github-builder`,
+the `github-builder` Dockerfile target) that contains Ruby, the installed gems and the
+built TinaCMS admin. The GitHub Actions workflow runs `jekyll build` inside it.
+See `BUILD.md` for the full rationale, when the image must be rebuilt, and the
+`just` commands to build and push it.
 
-1. `ruby-builder`: Base Ruby image with build tools
-2. `jekyll-builder`: Builds Jekyll site
-3. `node-builder`: Installs Node dependencies
-4. `tina-builder`: Builds TinaCMS admin interface
-5. `zen-final`: Nginx-based final image combining all assets
-
-Build requires environment variables:
+Build requires environment variables (in `.env`, passed as a BuildKit secret):
 - `TINA_TOKEN`: TinaCMS authentication token
 - `NEXT_PUBLIC_TINA_CLIENT_ID`: TinaCMS client ID
+- `GITHUB_CONTAINER_REGISTRY_ACCESS_TOKEN`: for `just github-gcr-login`
 
 ### File Organization
 

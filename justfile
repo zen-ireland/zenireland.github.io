@@ -25,16 +25,19 @@ ncuu:
 npm-ci:
     npm ci --omit=optional
 
-docker-build target="github-builder " progress="auto":
-    docker build --target {{target}} --tag zen-{{target}} --tag ghcr.io/zen-ireland/zen-{{target}} --progress {{progress}} --secret id=env,src=.env .
+# For a faster local-only image on an ARM Mac: just docker-build http-server auto linux/arm64
+
+# Build a Dockerfile target (amd64 by default, to match GitHub's runners)
+docker-build target="github-builder" progress="auto" platform="linux/amd64":
+    docker build --platform {{platform}} --target {{target}} --tag zen-{{target}} --tag ghcr.io/zen-ireland/zen-{{target}} --progress {{progress}} --secret id=env,src=.env .
 
 docker-build-verbose: (docker-build "github-builder" "plain")
 
 bundle-install:
     bundle install
 
-docker-run:
-    docker run -p 8080:80 -t zen
+docker-run target="http-server":
+    docker run --rm -p 8080:80 -t zen-{{target}}
 
 github-gcr-login:
     echo $GITHUB_CONTAINER_REGISTRY_ACCESS_TOKEN | docker login ghcr.io -u tomscytale --password-stdin

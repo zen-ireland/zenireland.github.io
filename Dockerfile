@@ -15,12 +15,12 @@ RUN bundle install
 
 FROM ruby-builder AS jekyll-builder
 
-COPY _config.yml *.html ./
-COPY _posts _posts
-COPY _layouts _layouts
-COPY new_site new_site
+# Build from the whole repo (filtered by .dockerignore), the same way the
+# GitHub Actions workflow builds from its checkout. Jekyll copies static
+# files (img/, js/, stylesheets/, favicon.ico etc.) into _site itself.
+COPY . .
 
-RUN bundle exec jekyll build
+RUN JEKYLL_ENV=production bundle exec jekyll build
 
 
 FROM node:24.21.0-alpine3.23 AS node-builder
@@ -53,13 +53,6 @@ WORKDIR /usr/share/nginx/html
 
 COPY --from=jekyll-builder /root/build/_site .
 COPY --from=tina-builder /home/node/admin admin
-COPY favicon.ico humans.txt robots.txt ./
-COPY img img
-COPY new_site new_site
-COPY js js
-COPY stylesheets stylesheets
-
-RUN ls -lh
 
 
 FROM ruby-builder AS github-builder

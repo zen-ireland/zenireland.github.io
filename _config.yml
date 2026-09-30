@@ -53,6 +53,11 @@ exclude:
   - TODO.org
   - justfile
   - CLAUDE.md
+  - BUILD.md
+  - README.md
+  - TODO-sveltia.md
+  - lighttpd.conf
+  - tina
 
 defaults:
   -
