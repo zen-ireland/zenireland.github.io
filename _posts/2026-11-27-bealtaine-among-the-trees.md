@@ -11,6 +11,6 @@ Cost: €300. Registration opens Dec. 1st , and closes, Feb. 28th
 
 Early bird: €250 to be paid in full before Dec. 15th
 
-For more information, contact Mary Soshin Laheen at zen.in.ireland\@gmail.com
+For more information, contact Mary Soshin Laheen at [zen.in.ireland@gmail.com](mailto:zen.in.ireland@gmail.com)
 
 ![](/img/BEALTAINE_-2027.jpg)
