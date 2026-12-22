@@ -1,10 +1,12 @@
 set quiet := false
 set dotenv-load := true
 
+# tinacms rewrites tina/tina-lock.json as one line; reformat it afterwards.
+# The trap lets the reformat still run when the dev server is stopped with Ctrl-C.
 tina-dev:
-    npx tinacms dev -c "jekyll serve"
+    trap 'true' INT; npx tinacms dev -c "jekyll serve"; {{just_executable()}} format-tina-lock
 
-tina-build:
+tina-build: && format-tina-lock
     NODE_OPTIONS=--max-old-space-size=4096 npx tinacms build --skip-search-index --noTelemetry --skip-indexing --skip-cloud-checks
 
 format-tina-lock:
