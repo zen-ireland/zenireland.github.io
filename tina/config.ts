@@ -1,5 +1,4 @@
 import { defineConfig } from "tinacms";
-//import { postFields } from "./templates";
 import slugify from "slugify";
 
 // Your hosting provider likely exposes this as an environment variable
