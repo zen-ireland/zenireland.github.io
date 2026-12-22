@@ -23,7 +23,7 @@ ncuu:
     npx ncu -u
 
 npm-ci:
-    npm ci --omit=optional
+    npm ci
 
 # For a faster local-only image on an ARM Mac: just docker-build http-server auto linux/arm64
 

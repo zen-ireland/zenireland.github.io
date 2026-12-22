@@ -36,8 +36,8 @@ just tina-build
 
 ### Node.js Dependencies
 ```bash
-# Install Node dependencies (omits optional packages)
-npm ci --omit=optional
+# Install Node dependencies
+npm ci
 just npm-ci
 
 # Check for package updates

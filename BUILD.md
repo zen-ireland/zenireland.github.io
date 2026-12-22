@@ -138,7 +138,7 @@ just jekyll-build          # bundle exec jekyll build  -> _site/
 just jekyll-build-watch    # rebuild on changes
 just web-server            # serve with lighttpd using lighttpd.conf
 
-just npm-ci                # npm ci --omit=optional
+just npm-ci                # npm ci
 just tina-dev              # TinaCMS dev server + jekyll serve (admin at /admin)
 just tina-build            # build the TinaCMS admin into admin/
 ```
