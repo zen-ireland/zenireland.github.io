@@ -10,6 +10,10 @@ source "https://rubygems.org"
 # Happy Jekylling!
 gem 'jekyll', '~> 4.4.1'
 
+# Liquid 4 (used by Jekyll 4.4) requires bigdecimal without declaring it, and
+# Ruby 3.4+ no longer ships it as a default gem.
+gem 'bigdecimal'
+
 # This is the default theme for new Jekyll sites. You may change this to anything you like.
 #gem 'minima', '~> 2.5.2'
 
