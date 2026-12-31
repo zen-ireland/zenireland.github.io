@@ -1,6 +1,6 @@
 ---
 title: Bealtaine Among the Trees
-date: 2026-11-27T11:58:14.272Z
+date: 2026-12-25T11:58:14.272Z
 categories:
   - dublin
 ---
