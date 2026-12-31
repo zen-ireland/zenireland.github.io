@@ -1,6 +1,6 @@
 ---
 title: 'UN World Meditation Day '
-date: 2026-12-14T21:13:12.632Z
+date: 2026-11-30T21:13:12.632Z
 categories:
   - dublin
   - sesshin
