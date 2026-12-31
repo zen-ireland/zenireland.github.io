@@ -1,6 +1,6 @@
 ---
 title: 'Imbolg - Two Day Sesshin, Sewing Workshop and Zazen Day'
-date: 2026-12-31T11:46:37.427Z
+date: 2026-12-26T11:46:37.427Z
 categories:
   - dublin
   - sesshin
